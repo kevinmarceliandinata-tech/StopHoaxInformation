@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STOP HOAX — Cerdas & Kritis di Era Digital</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans & Merriweather untuk aksen editorial -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,700;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        editorial: {
+                            bg: '#F8FAFC',
+                            paper: '#FFFFFF',
+                            ink: '#0F172A',
+                            crimson: '#DC2626',
+                            emerald: '#059669'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-red-600 selection:text-white overflow-x-hidden">
+
+    <!-- ==================== 1. NAVBAR STICKY ==================== -->
+    <header class="sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 text-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Brand Logo -->
+                <a href="#beranda" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-700 flex items-center justify-center shadow-md shadow-red-900/40 group-hover:scale-105 transition-transform">
+                        <i data-lucide="shield-alert" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-lg sm:text-xl tracking-tight text-white block leading-none">
+                            STOP <span class="text-red-500">HOAX</span>
+                        </span>
+                        <span class="text-[11px] uppercase tracking-widest text-slate-400 font-medium">Literasi Digital</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+                    <a href="#beranda" class="hover:text-white transition-colors py-1">Beranda</a>
+                    <a href="#dampak-hindari" class="hover:text-white transition-colors py-1">Dampak &amp; Cara Hindari</a>
+                    <a href="#media-edukasi" class="hover:text-white transition-colors py-1">Media Edukasi</a>
+                    <a href="#kuis-cek-fakta" class="hover:text-white transition-colors py-1">Kuis Cek Fakta</a>
+                    <a href="#kesimpulan" class="hover:text-white transition-colors py-1">Kesimpulan</a>
+                </nav>
+
+                <!-- CTA & Mobile Toggle -->
+                <div class="flex items-center gap-3">
+                    <a href="#kuis-cek-fakta" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 active:scale-95 text-white text-xs sm:text-sm font-bold shadow-md shadow-red-900/30 transition-all">
+                        <i data-lucide="search-check" class="w-4 h-4"></i>
+                        <span>Cek Fakta</span>
+                    </a>
+                    <button id="mobileMenuBtn" type="button" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 transition-colors">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Drawer -->
+        <div id="mobileMenu" class="hidden md:hidden bg-slate-900 border-t border-slate-800 px-4 pt-3 pb-5 space-y-2">
+            <a href="#beranda" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800 font-medium">Beranda</a>
+            <a href="#dampak-hindari" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800 font-medium">Dampak &amp; Cara Hindari</a>
+            <a href="#media-edukasi" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800 font-medium">Media Edukasi</a>
+            <a href="#kuis-cek-fakta" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800 font-medium">Kuis Cek Fakta</a>
+            <a href="#kesimpulan" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-slate-200 hover:bg-slate-800 font-medium">Kesimpulan</a>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="beranda" class="relative overflow-hidden bg-slate-900 text-white pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-slate-800">
+        <!-- Subtle Newspaper & Grid Pattern Background -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#94a3b8 1px, transparent 1px); background-size: 24px 24px;"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-red-600/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-emerald-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Editorial Content -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-800/90 border border-slate-700 text-xs font-semibold tracking-wide text-amber-300">
+                        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                        <span>EDISI LITERASI DIGITAL &amp; VERIFIKASI INFORMASI</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.4rem] leading-[1.15] tracking-tight text-white">
+                        Mencegah Hoax: <br class="hidden sm:inline">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-400 via-rose-400 to-amber-300">Saring Sebelum Sharing</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+                        Di tengah derasnya arus informasi media sosial, ketelitian adalah pertahanan terbaik kita. Pelajari dampak berita bohong, langkah praktis verifikasi fakta, dan uji ketajaman logika Anda agar menjadi pengguna digital yang cerdas dan bertanggung jawab.
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-2">
+                        <a href="#dampak-hindari" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-bold text-sm sm:text-base shadow-lg shadow-red-900/40 transition-all">
+                            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                            <span>Pelajari Materi Utama</span>
+                        </a>
+                        <a href="#kuis-cek-fakta" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-semibold text-sm sm:text-base transition-all">
+                            <i data-lucide="radar" class="w-5 h-5 text-emerald-400"></i>
+                            <span>Simulasi Detektor Hoax</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Editorial Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800/80 max-w-lg">
+                        <div>
+                            <p class="font-display font-extrabold text-xl sm:text-2xl text-red-400">4 Dampak</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Risiko Sosial Hoaks</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-xl sm:text-2xl text-emerald-400">4 Langkah</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Verifikasi Akurat</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-extrabold text-xl sm:text-2xl text-amber-300">100% Kritis</p>
+                            <p class="text-xs text-slate-400 mt-0.5">Logika &amp; Fakta</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Editorial Newspaper & Verification Badge Illustration -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <!-- Decorative Tilted Newspaper Sheet -->
+                        <div class="bg-slate-100 text-slate-900 rounded-2xl p-6 sm:p-7 shadow-2xl border-2 border-slate-300 transform lg:rotate-2 transition-transform hover:rotate-0 duration-300">
+                            <!-- Newspaper Header -->
+                            <div class="flex items-center justify-between border-b-2 border-slate-900 pb-3 mb-4">
+                                <div>
+                                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-500 block">WARTA LITERASI DIGITAL</span>
+                                    <span class="font-serif font-bold text-lg text-slate-900">BERITA HARIAN</span>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-md bg-slate-900 text-white text-[11px] font-bold tracking-wider">EDISI CEK FAKTA</span>
+                            </div>
+
+                            <!-- Simulated Rumor Card -->
+                            <div class="p-4 rounded-xl bg-red-50 border border-red-200 mb-4 relative">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-red-700">
+                                        <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+                                        <span>PESAN BERANTAI VIRAL</span>
+                                    </span>
+                                    <span class="px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-extrabold tracking-widest uppercase">HOAX</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-700 italic leading-relaxed">
+                                    "URGENT!! Sebarkan ke semua grup sekarang juga sebelum dihapus! Katanya besok..."
+                                </p>
+                                <div class="mt-2.5 flex items-center gap-2 text-[11px] text-red-600 font-semibold">
+                                    <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
+                                    <span>Tanpa sumber resmi &bull; Tanpa tanggal jelas</span>
+                                </div>
+                            </div>
+
+                            <!-- Simulated Fact Verification Card -->
+                            <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-800">
+                                        <i data-lucide="badge-check" class="w-4 h-4 text-emerald-600"></i>
+                                        <span>HASIL VERIFIKASI LOGIKA</span>
+                                    </span>
+                                    <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-extrabold tracking-widest uppercase">FAKTA</span>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                    Periksa sumber tepercaya, baca isi berita secara utuh, dan pastikan kebenarannya sebelum diteruskan.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. SECTION 1: AKIBAT HOAKS ==================== -->
+    <section id="dampak-hindari" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="max-w-3xl mb-12">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-red-100 text-red-700 text-xs font-bold uppercase tracking-wider mb-3">
+                <i data-lucide="flame" class="w-3.5 h-3.5"></i>
+                <span>Bagian 01 &bull; Urgensi Literasi</span>
+            </div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 tracking-tight">
+                1. Akibat Hoaks bagi Diri &amp; Masyarakat
+            </h2>
+            <p class="text-slate-600 mt-3 text-base sm:text-lg leading-relaxed">
+                Informasi palsu bukan sekadar salah ketik—hoaks memiliki dampak nyata yang merusak tatanan sosial dan ketenangan publik.
+            </p>
+        </div>
+
+        <!-- Grid 4 Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1 -->
+            <article class="group bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-red-300 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-600 to-rose-500"></div>
+                <div>
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center group-hover:bg-red-600 group-hover:text-white transition-colors">
+                            <i data-lucide="message-circle-question" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-extrabold text-slate-300 group-hover:text-red-200 transition-colors font-display text-2xl">01</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2.5 group-hover:text-red-600 transition-colors">
+                        Menimbulkan kesalahpahaman
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Membuat masyarakat salah memahami suatu informasi.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-red-600">
+                    <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                    <span>Distorsi Informasi</span>
+                </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="group bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-red-300 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-600 to-rose-500"></div>
+                <div>
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center group-hover:bg-red-600 group-hover:text-white transition-colors">
+                            <i data-lucide="users" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-extrabold text-slate-300 group-hover:text-red-200 transition-colors font-display text-2xl">02</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2.5 group-hover:text-red-600 transition-colors">
+                        Memecah belah masyarakat
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Menimbulkan pertengkaran, kebencian, dan permusuhan.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-red-600">
+                    <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                    <span>Konflik &amp; Polarisasi</span>
+                </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="group bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-red-300 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-600 to-rose-500"></div>
+                <div>
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center group-hover:bg-red-600 group-hover:text-white transition-colors">
+                            <i data-lucide="user-x" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-extrabold text-slate-300 group-hover:text-red-200 transition-colors font-display text-2xl">03</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2.5 group-hover:text-red-600 transition-colors">
+                        Merugikan orang lain
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Dapat merusak nama baik seseorang atau kelompok.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-red-600">
+                    <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                    <span>Pencemaran Nama Baik</span>
+                </div>
+            </article>
+
+            <!-- Card 4 -->
+            <article class="group bg-white rounded-2xl p-6 border border-slate-200/90 shadow-sm hover:shadow-xl hover:border-red-300 transition-all duration-300 flex flex-col justify-between relative overflow-hidden">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-red-600 to-rose-500"></div>
+                <div>
+                    <div class="flex items-center justify-between mb-5">
+                        <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center group-hover:bg-red-600 group-hover:text-white transition-colors">
+                            <i data-lucide="siren" class="w-6 h-6"></i>
+                        </div>
+                        <span class="text-xs font-extrabold text-slate-300 group-hover:text-red-200 transition-colors font-display text-2xl">04</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-slate-900 mb-2.5 group-hover:text-red-600 transition-colors">
+                        Menimbulkan kepanikan
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Membuat masyarakat takut atau khawatir karena informasi yang belum tentu benar.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center gap-2 text-xs font-semibold text-red-600">
+                    <i data-lucide="alert-circle" class="w-3.5 h-3.5"></i>
+                    <span>Kecemasan Publik</span>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ==================== 4. SECTION 2: CARA MENGHINDARI & SIKAP SEHARI-HARI ==================== -->
+    <section class="py-16 sm:py-24 bg-white border-y border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                
+                <!-- Left Column: 2. Cara Menghindari Hoaks -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                            <span>Bagian 02 &bull; Protokol Verifikasi</span>
+                        </div>
+                        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 tracking-tight">
+                            2. Cara Menghindari Hoaks
+                        </h2>
+                        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+                            Terapkan empat filter utama ini setiap kali menerima informasi baru di ruang digital.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Step 1 -->
+                        <div class="flex gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-400 transition-colors">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-slate-900 text-white font-display font-extrabold flex items-center justify-center shadow-sm">
+                                1
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+                                    <span>Periksa sumber informasi</span>
+                                    <i data-lucide="globe" class="w-4 h-4 text-emerald-600"></i>
+                                </h3>
+                                <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Pastikan berita berasal dari sumber yang terpercaya.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="flex gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-400 transition-colors">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-slate-900 text-white font-display font-extrabold flex items-center justify-center shadow-sm">
+                                2
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+                                    <span>Jangan langsung percaya</span>
+                                    <i data-lucide="pause-circle" class="w-4 h-4 text-emerald-600"></i>
+                                </h3>
+                                <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Jangan mudah percaya dengan berita yang mengejutkan.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="flex gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-400 transition-colors">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-slate-900 text-white font-display font-extrabold flex items-center justify-center shadow-sm">
+                                3
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+                                    <span>Baca berita sampai selesai</span>
+                                    <i data-lucide="file-text" class="w-4 h-4 text-emerald-600"></i>
+                                </h3>
+                                <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Jangan hanya membaca judulnya saja.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="flex gap-4 p-5 rounded-2xl bg-slate-50 border border-slate-200/80 hover:border-emerald-400 transition-colors">
+                            <div class="flex-shrink-0 w-10 h-10 rounded-xl bg-slate-900 text-white font-display font-extrabold flex items-center justify-center shadow-sm">
+                                4
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-base sm:text-lg text-slate-900 flex items-center gap-2">
+                                    <span>Periksa tanggal berita</span>
+                                    <i data-lucide="calendar-check" class="w-4 h-4 text-emerald-600"></i>
+                                </h3>
+                                <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+                                    Pastikan informasi tersebut masih sesuai dengan keadaan saat ini.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: 3. Contoh Sikap Menghindari Hoaks (Interactive Checklist) -->
+                <div class="lg:col-span-6">
+                    <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl border border-slate-800">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold uppercase tracking-wider">
+                                <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+                                <span>Komitmen Interaktif</span>
+                            </span>
+                            <span id="checklistCounter" class="text-xs font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                                0 / 4 Diterapkan
+                            </span>
+                        </div>
+
+                        <h2 class="font-display font-extrabold text-xl sm:text-2xl text-white tracking-tight">
+                            3. Contoh Sikap Menghindari Hoaks dalam Kehidupan Sehari-hari
+                        </h2>
+                        <p class="text-slate-400 text-sm mt-2 mb-6">
+                            Klik setiap poin di bawah ini untuk menandai kebiasaan baik yang siap Anda terapkan hari ini:
+                        </p>
+
+                        <!-- Interactive Checklist Items -->
+                        <div id="attitudeChecklist" class="space-y-3.5">
+                            <button type="button" data-check="0" class="attitude-item w-full text-left p-4 rounded-2xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 transition-all flex items-start gap-3.5 group">
+                                <span class="check-box mt-0.5 w-6 h-6 rounded-lg border-2 border-slate-500 flex items-center justify-center flex-shrink-0 transition-colors group-hover:border-emerald-400">
+                                    <i data-lucide="check" class="w-4 h-4 text-white opacity-0 transition-opacity"></i>
+                                </span>
+                                <span class="item-text text-sm sm:text-base text-slate-200 leading-relaxed">
+                                    Tidak langsung meneruskan pesan WhatsApp yang belum jelas kebenarannya.
+                                </span>
+                            </button>
+
+                            <button type="button" data-check="1" class="attitude-item w-full text-left p-4 rounded-2xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 transition-all flex items-start gap-3.5 group">
+                                <span class="check-box mt-0.5 w-6 h-6 rounded-lg border-2 border-slate-500 flex items-center justify-center flex-shrink-0 transition-colors group-hover:border-emerald-400">
+                                    <i data-lucide="check" class="w-4 h-4 text-white opacity-0 transition-opacity"></i>
+                                </span>
+                                <span class="item-text text-sm sm:text-base text-slate-200 leading-relaxed">
+                                    Tidak ikut menyebarkan berita yang belum terbukti.
+                                </span>
+                            </button>
+
+                            <button type="button" data-check="2" class="attitude-item w-full text-left p-4 rounded-2xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 transition-all flex items-start gap-3.5 group">
+                                <span class="check-box mt-0.5 w-6 h-6 rounded-lg border-2 border-slate-500 flex items-center justify-center flex-shrink-0 transition-colors group-hover:border-emerald-400">
+                                    <i data-lucide="check" class="w-4 h-4 text-white opacity-0 transition-opacity"></i>
+                                </span>
+                                <span class="item-text text-sm sm:text-base text-slate-200 leading-relaxed">
+                                    Bertanya kepada orang yang lebih memahami informasi tersebut.
+                                </span>
+                            </button>
+
+                            <button type="button" data-check="3" class="attitude-item w-full text-left p-4 rounded-2xl bg-slate-800/80 hover:bg-slate-800 border border-slate-700 transition-all flex items-start gap-3.5 group">
+                                <span class="check-box mt-0.5 w-6 h-6 rounded-lg border-2 border-slate-500 flex items-center justify-center flex-shrink-0 transition-colors group-hover:border-emerald-400">
+                                    <i data-lucide="check" class="w-4 h-4 text-white opacity-0 transition-opacity"></i>
+                                </span>
+                                <span class="item-text text-sm sm:text-base text-slate-200 leading-relaxed">
+                                    Mengingatkan teman atau keluarga agar tidak mudah percaya berita palsu.
+                                </span>
+                            </button>
+                        </div>
+
+                        <!-- Progress Bar & Feedback -->
+                        <div class="mt-6 pt-5 border-t border-slate-800">
+                            <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+                                <div id="checklistProgress" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 w-0 transition-all duration-300 rounded-full"></div>
+                            </div>
+                            <p id="checklistStatus" class="text-xs text-slate-400 mt-2.5">
+                                Tandai ke-4 sikap positif di atas untuk melengkapi komitmen anti-hoaks Anda.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. SECTION 3: MEDIA EDUKASI (POSTER & VIDEO) ==================== -->
+    <section id="media-edukasi" class="py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="text-center max-w-3xl mx-auto mb-14">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold uppercase tracking-wider mb-3">
+                <i data-lucide="layers" class="w-3.5 h-3.5 text-amber-400"></i>
+                <span>Bagian 03 &bull; Kampanye Visual &amp; Audio-Visual</span>
+            </div>
+            <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-slate-900 tracking-tight">
+                Media Edukasi: Poster &amp; Video
+            </h2>
+            <p class="text-slate-600 mt-3 text-base sm:text-lg">
+                Simak kampanye infografis dan video edukasi singkat untuk memperkuat daya kritis dalam menyaring informasi.
+            </p>
+        </div>
+
+        <!-- A. POSTER EDUKASI BLOCK -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10 mb-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- Interactive Infographic Poster (Clickable to Zoom) -->
+                <div class="lg:col-span-5">
+                    <div id="posterTrigger" role="button" tabindex="0" aria-label="Perbesar Poster Edukasi Stop Hoax" class="group relative mx-auto max-w-sm rounded-2xl overflow-hidden bg-slate-900 text-white p-6 sm:p-7 shadow-xl border-4 border-slate-800 cursor-pointer hover:shadow-2xl hover:-translate-y-1 transition-all">
+                        <!-- Poster Top Badge -->
+                        <div class="flex items-center justify-between border-b border-slate-700 pb-3 mb-4">
+                            <span class="text-[10px] font-bold tracking-widest uppercase text-amber-400">INFOGRAFIS KAMPANYE</span>
+                            <span class="inline-flex items-center gap-1 text-[11px] bg-white/10 px-2.5 py-1 rounded-full text-slate-200 group-hover:bg-red-600 group-hover:text-white transition-colors">
+                                <i data-lucide="maximize-2" class="w-3 h-3"></i>
+                                <span>Perbesar</span>
+                            </span>
+                        </div>
+
+                        <!-- Poster Main Title -->
+                        <div class="text-center py-3">
+                            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-red-600 text-white mb-3 shadow-lg shadow-red-900/50">
+                                <i data-lucide="shield-ban" class="w-8 h-8"></i>
+                            </div>
+                            <h3 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight leading-none">
+                                STOP <span class="text-red-500">HOAX!</span>
+                            </h3>
+                            <p class="mt-2 inline-block px-3 py-1 rounded-md bg-amber-400 text-slate-950 font-extrabold text-xs tracking-wider uppercase">
+                                Saring Sebelum Sharing
+                            </p>
+                        </div>
+
+                        <!-- Poster 3 Pillars -->
+                        <div class="space-y-2.5 my-4 text-left">
+                            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 font-bold text-xs">1</span>
+                                <div>
+                                    <p class="text-xs font-bold text-white">Cek Sumbernya</p>
+                                    <p class="text-[11px] text-slate-400">Pastikan dari media resmi &amp; kredibel</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 font-bold text-xs">2</span>
+                                <div>
+                                    <p class="text-xs font-bold text-white">Baca Isi Secara Utuh</p>
+                                    <p class="text-[11px] text-slate-400">Jangan terpancing judul provokatif</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-2.5 rounded-xl bg-slate-800/90 border border-slate-700">
+                                <span class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0 font-bold text-xs">3</span>
+                                <div>
+                                    <p class="text-xs font-bold text-white">Verifikasi Kebenaran</p>
+                                    <p class="text-[11px] text-slate-400">Tahan jari, jangan asal teruskan</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Poster Footer -->
+                        <div class="pt-3 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                            <span>#CerdasBermediaSosial</span>
+                            <span class="text-emerald-400 font-semibold">Klik untuk detail &rarr;</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Poster Explanation Text (Exact Client Text) -->
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-bold uppercase tracking-wider">
+                        <i data-lucide="image" class="w-3.5 h-3.5"></i>
+                        <span>POSTER EDUKASI</span>
+                    </div>
+
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">
+                        Pesan poster yang Ingin Disampaikan
+                    </h3>
+
+                    <div class="p-6 rounded-2xl bg-slate-50 border-l-4 border-red-600 text-slate-700 text-base sm:text-lg leading-relaxed">
+                        <p>
+                            "Poster ini mengajarkan kita untuk menjadi pengguna media sosial yang cerdas dan bertanggung jawab. Jangan langsung percaya atau membagikan berita yang kita terima. Periksa terlebih dahulu sumber, isi, dan kebenaran informasinya"
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <button type="button" id="openPosterBtn" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold transition-colors">
+                            <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                            <span>Lihat Poster Layar Penuh</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- B. VIDEO EDUKASI BLOCK -->
+        <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- Video Explanation Text (Exact Client Text) -->
+                <div class="lg:col-span-7 order-2 lg:order-1 space-y-5">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold uppercase tracking-wider">
+                        <i data-lucide="play-circle" class="w-3.5 h-3.5"></i>
+                        <span>VIDEO EDUKASI</span>
+                    </div>
+
+                    <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">
+                        Makna Video tentang Logika, Fakta, dan Hoaks
+                    </h3>
+
+                    <div class="p-6 rounded-2xl bg-slate-50 border-l-4 border-emerald-600 text-slate-700 text-base sm:text-lg leading-relaxed">
+                        <p>
+                            Video tersebut memiliki pesan bahwa <strong class="font-bold text-slate-900">kita tidak boleh langsung percaya terhadap informasi yang kita dengar atau terima tanpa mencari tahu kebenarannya terlebih dahulu</strong>. Kita harus menggunakan logika, berpikir kritis, dan membedakan antara cerita orang lain dengan fakta yang sebenarnya.
+                        </p>
+                    </div>
+
+                    <!-- 3 Key Takeaways Badges -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
+                            <i data-lucide="brain-circuit" class="w-5 h-5 text-slate-900 flex-shrink-0"></i>
+                            <span class="text-xs font-bold text-slate-800">Gunakan Logika</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
+                            <i data-lucide="search" class="w-5 h-5 text-emerald-600 flex-shrink-0"></i>
+                            <span class="text-xs font-bold text-slate-800">Berpikir Kritis</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5">
+                            <i data-lucide="scale" class="w-5 h-5 text-red-600 flex-shrink-0"></i>
+                            <span class="text-xs font-bold text-slate-800">Bedakan Opini &amp; Fakta</span>
+                        </div>
+                    </div>
+
+                    <div class="pt-2">
+                        <a href="https://youtube.com/shorts/giJaNlyQjfI?si=zHTrYGiijedumBml" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-slate-300 hover:border-slate-900 text-slate-800 hover:text-slate-950 text-sm font-bold transition-colors">
+                            <i data-lucide="external-link" class="w-4 h-4 text-red-600"></i>
+                            <span>Buka Video Langsung di YouTube</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 9:16 YouTube Shorts Frame -->
+                <div class="lg:col-span-5 order-1 lg:order-2 flex flex-col items-center">
+                    <div class="w-full max-w-[310px] rounded-3xl overflow-hidden bg-slate-950 shadow-2xl border-4 border-slate-900">
+                        <div class="relative w-full aspect-[9/16] bg-slate-900">
+                            <iframe
+                                class="absolute inset-0 w-full h-full"
+                                src="https://www.youtube.com/embed/giJaNlyQjfI"
+                                title="Video Edukasi Logika, Fakta, dan Hoaks"
+                                frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-3 text-center">
+                        Putar video edukasi (Format Vertikal 9:16)
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. MINI SIMULASI: DETEKTOR LOGIKA & HOAX ==================== -->
+    <section id="kuis-cek-fakta" class="py-16 sm:py-24 bg-slate-900 text-white border-y border-slate-800">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header -->
+            <div class="text-center mb-10">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-600/20 border border-red-500/30 text-red-300 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                    <span>Simulasi Interaktif &bull; Uji Ketelitian</span>
+                </div>
+                <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight">
+                    Detektor Logika &amp; Hoax
+                </h2>
+                <p class="text-slate-300 mt-3 text-sm sm:text-base max-w-2xl mx-auto">
+                    Bayangkan Anda menerima 3 pesan berikut di grup WhatsApp atau media sosial. Apa keputusan Anda: langsung <strong>Sebarkan</strong> atau <strong>Cek Fakta Dulu</strong>?
+                </p>
+            </div>
+
+            <!-- Interactive Quiz Card -->
+            <div class="bg-slate-800/90 border border-slate-700 rounded-3xl p-6 sm:p-8 shadow-2xl">
+                <!-- Progress Bar Header -->
+                <div class="flex items-center justify-between text-xs font-bold text-slate-400 mb-3">
+                    <span id="quizStepLabel">SKENARIO 1 DARI 3</span>
+                    <span id="quizScoreLabel" class="text-emerald-400">Skor Kritis: 0</span>
+                </div>
+                <div class="w-full h-2 bg-slate-900 rounded-full overflow-hidden mb-7">
+                    <div id="quizProgressBar" class="h-full bg-gradient-to-r from-red-500 via-amber-400 to-emerald-500 w-1/3 transition-all duration-300"></div>
+                </div>
+
+                <!-- Scenario Container -->
+                <div id="quizActiveContainer">
+                    <!-- Simulated WhatsApp Forward Message -->
+                    <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-5 sm:p-6 mb-6 relative">
+                        <div class="flex items-center justify-between text-xs text-amber-400 font-semibold mb-3 pb-2.5 border-b border-slate-800">
+                            <span class="inline-flex items-center gap-1.5">
+                                <i data-lucide="forward" class="w-4 h-4"></i>
+                                <span id="scenarioTag">Diteruskan berkali-kali</span>
+                            </span>
+                            <span id="scenarioChannel" class="text-slate-400">Grup WhatsApp Keluarga</span>
+                        </div>
+                        <p id="scenarioText" class="text-base sm:text-lg text-slate-100 leading-relaxed font-medium">
+                            <!-- Filled via JS -->
+                        </p>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div id="quizButtons" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <button type="button" id="btnShare" class="p-4 rounded-2xl bg-red-600/15 hover:bg-red-600 border-2 border-red-500/50 hover:border-red-500 text-red-200 hover:text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                            <span>Langsung Sebarkan</span>
+                        </button>
+                        <button type="button" id="btnCheck" class="p-4 rounded-2xl bg-emerald-600/20 hover:bg-emerald-600 border-2 border-emerald-500/50 hover:border-emerald-500 text-emerald-200 hover:text-white font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition-all">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                            <span>Cek Fakta Dulu</span>
+                        </button>
+                    </div>
+
+                    <!-- Educational Feedback Box (Hidden until answered) -->
+                    <div id="quizFeedback" class="hidden mt-6 p-5 rounded-2xl border">
+                        <div class="flex items-start gap-3.5">
+                            <div id="feedbackIcon" class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"></div>
+                            <div class="flex-1">
+                                <h4 id="feedbackTitle" class="font-display font-bold text-base sm:text-lg"></h4>
+                                <p id="feedbackDesc" class="text-sm mt-1.5 leading-relaxed opacity-95"></p>
+                                <div class="mt-4">
+                                    <button type="button" id="btnNextScenario" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-slate-200 font-bold text-xs sm:text-sm transition-colors">
+                                        <span>Skenario Berikutnya</span>
+                                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Final Result Screen (Hidden until finished) -->
+                <div id="quizResultContainer" class="hidden text-center py-6 space-y-5">
+                    <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-400 flex items-center justify-center mx-auto">
+                        <i data-lucide="award" class="w-9 h-9"></i>
+                    </div>
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Simulasi Selesai</span>
+                        <h3 id="resultHeadline" class="font-display font-extrabold text-2xl sm:text-3xl text-white mt-1"></h3>
+                        <p id="resultSummary" class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mt-2.5 leading-relaxed"></p>
+                    </div>
+                    <div class="pt-2">
+                        <button type="button" id="btnRestartQuiz" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors">
+                            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                            <span>Ulangi Simulasi</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. SECTION 4: KESIMPULAN & SERUAN ("INGAT!") ==================== -->
+    <section id="kesimpulan" class="py-16 sm:py-24 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-slate-800 rounded-3xl p-8 sm:p-12 lg:p-14 text-white shadow-2xl border border-slate-800 relative overflow-hidden">
+            <!-- Subtle Glow -->
+            <div class="absolute top-0 right-0 w-72 h-72 bg-red-600/15 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-72 h-72 bg-emerald-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="relative space-y-8">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-white/10 text-amber-300 text-xs font-bold uppercase tracking-wider mb-3">
+                        <i data-lucide="bookmark-check" class="w-3.5 h-3.5"></i>
+                        <span>Bagian 04 &bull; Penutup Kampanye</span>
+                    </div>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight">
+                        Kesimpulan
+                    </h2>
+                </div>
+
+                <!-- Exact Client Conclusion Text -->
+                <p class="text-slate-200 text-base sm:text-xl leading-relaxed font-normal">
+                    Hoaks dapat memberikan dampak buruk bagi diri sendiri maupun masyarakat karena bisa menimbulkan kesalahpahaman, perpecahan, dan konflik. Oleh karena itu, kita harus menjadi masyarakat yang cerdas dalam menerima informasi, selalu memeriksa kebenaran berita, dan tidak mudah menyebarkan informasi yang belum terbukti benar.
+                </p>
+
+                <!-- Prominent "Ingat!" Callout Box -->
+                <div class="p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-red-600 to-rose-700 text-white shadow-xl border border-red-400/30">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                        <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center flex-shrink-0">
+                            <i data-lucide="megaphone" class="w-6 h-6 text-white"></i>
+                        </div>
+                        <div>
+                            <span class="font-display font-extrabold text-sm uppercase tracking-widest text-amber-200 block mb-1">
+                                Ingat!
+                            </span>
+                            <p class="font-display font-bold text-lg sm:text-xl leading-snug">
+                                "Saring sebelum sharing — jadilah pengguna media sosial yang cerdas, kritis, dan bertanggung jawab."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Share Campaign Actions -->
+                <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 border-t border-slate-800">
+                    <p class="text-xs sm:text-sm text-slate-400">
+                        Bantu sebarkan gerakan literasi digital ini kepada keluarga dan teman terdekat Anda.
+                    </p>
+                    <button type="button" id="btnCopyCampaign" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-bold text-sm shadow-lg shadow-emerald-950/50 transition-all flex-shrink-0">
+                        <i data-lucide="share-2" class="w-4 h-4"></i>
+                        <span>Bagikan Pesan Kampanye</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. FOOTER ==================== -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-900 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-900">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-red-600 flex items-center justify-center text-white">
+                        <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-base text-white block leading-none">STOP HOAX</span>
+                        <span class="text-xs text-slate-500">Kampanye Literasi Digital &amp; Verifikasi Fakta</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-6 text-xs sm:text-sm">
+                    <a href="#beranda" class="hover:text-white transition-colors">Beranda</a>
+                    <a href="#dampak-hindari" class="hover:text-white transition-colors">Akibat &amp; Cara Hindari</a>
+                    <a href="#media-edukasi" class="hover:text-white transition-colors">Poster &amp; Video</a>
+                    <a href="#kuis-cek-fakta" class="hover:text-white transition-colors">Detektor Hoax</a>
+                    <a href="#kesimpulan" class="hover:text-white transition-colors">Kesimpulan</a>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; 2026 Kampanye Edukasi Stop Hoax. Saring Sebelum Sharing.</p>
+                <p class="text-slate-400 font-medium">Cerdas, Kritis, dan Bertanggung Jawab di Era Digital.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL LIGHTBOX UNTUK POSTER EDUKASI ==================== -->
+    <div id="posterModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/85 backdrop-blur-sm">
+        <div class="relative w-full max-w-lg bg-slate-900 text-white rounded-3xl border-2 border-slate-700 p-6 sm:p-8 shadow-2xl animate-[fadeIn_0.2s_ease-out]">
+            <button type="button" id="closePosterModal" aria-label="Tutup Poster" class="absolute top-4 right-4 w-10 h-10 rounded-xl bg-slate-800 hover:bg-red-600 text-slate-300 hover:text-white flex items-center justify-center transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="text-center mb-5">
+                <span class="text-xs font-bold tracking-widest uppercase text-amber-400">POSTER KAMPANYE LITERASI DIGITAL</span>
+                <div class="mt-3 inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-red-600 text-white shadow-lg">
+                    <i data-lucide="shield-ban" class="w-9 h-9"></i>
+                </div>
+                <h3 class="font-display font-extrabold text-3xl sm:text-4xl mt-3">
+                    STOP <span class="text-red-500">HOAX!</span>
+                </h3>
+                <p class="mt-2 inline-block px-4 py-1 rounded-lg bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm uppercase tracking-wider">
+                    Saring Sebelum Sharing
+                </p>
+            </div>
+
+            <div class="space-y-3 my-5">
+                <div class="p-3.5 rounded-2xl bg-slate-800 border border-slate-700 flex items-start gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">Periksa Sumber Informasi</h4>
+                        <p class="text-xs text-slate-300 mt-0.5">Jangan percaya pesan anonim tanpa rujukan resmi yang jelas.</p>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-800 border border-slate-700 flex items-start gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">Baca Isi Berita Sampai Selesai</h4>
+                        <p class="text-xs text-slate-300 mt-0.5">Pahami konteks utuh agar tidak terjebak judul sensasional.</p>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-800 border border-slate-700 flex items-start gap-3">
+                    <span class="w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+                    <div>
+                        <h4 class="font-bold text-sm text-white">Verifikasi Kebenaran Sebelum Membagikan</h4>
+                        <p class="text-xs text-slate-300 mt-0.5">Jadilah pengguna media sosial yang cerdas dan bertanggung jawab.</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-xs text-slate-400 text-center italic border-t border-slate-800 pt-4">
+                "Poster ini mengajarkan kita untuk menjadi pengguna media sosial yang cerdas dan bertanggung jawab. Jangan langsung percaya atau membagikan berita yang kita terima."
+            </p>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION (PENGGANTI ALERT) ==================== -->
+    <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white border border-emerald-500/40 px-4 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
+        <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center flex-shrink-0">
+            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+        </div>
+        <p id="toastMessage" class="text-xs sm:text-sm font-medium text-slate-100"></p>
+    </div>
+
+    <!-- ==================== JAVASCRIPT INTERACTIVITY ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Inisialisasi Lucide Icons
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+
+            // 2. Mobile Menu Toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 3. Interactive Checklist: Contoh Sikap Menghindari Hoaks
+            const attitudeItems = document.querySelectorAll('.attitude-item');
+            const checklistCounter = document.getElementById('checklistCounter');
+            const checklistProgress = document.getElementById('checklistProgress');
+            const checklistStatus = document.getElementById('checklistStatus');
+            const checkedState = [false, false, false, false];
+
+            attitudeItems.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const idx = parseInt(btn.getAttribute('data-check'), 10);
+                    checkedState[idx] = !checkedState[idx];
+
+                    const box = btn.querySelector('.check-box');
+                    const icon = box.querySelector('svg');
+                    const text = btn.querySelector('.item-text');
+
+                    if (checkedState[idx]) {
+                        btn.classList.remove('bg-slate-800/80', 'border-slate-700');
+                        btn.classList.add('bg-emerald-950/60', 'border-emerald-500/60');
+                        box.classList.remove('border-slate-500');
+                        box.classList.add('bg-emerald-500', 'border-emerald-500');
+                        if (icon) icon.classList.remove('opacity-0');
+                        text.classList.add('text-white', 'font-medium');
+                    } else {
+                        btn.classList.add('bg-slate-800/80', 'border-slate-700');
+                        btn.classList.remove('bg-emerald-950/60', 'border-emerald-500/60');
+                        box.classList.add('border-slate-500');
+                        box.classList.remove('bg-emerald-500', 'border-emerald-500');
+                        if (icon) icon.classList.add('opacity-0');
+                        text.classList.remove('text-white', 'font-medium');
+                    }
+
+                    const totalChecked = checkedState.filter(Boolean).length;
+                    checklistCounter.textContent = `${totalChecked} / 4 Diterapkan`;
+                    checklistProgress.style.width = `${(totalChecked / 4) * 100}%`;
+
+                    if (totalChecked === 4) {
+                        checklistStatus.textContent = 'Luar biasa! Anda siap menjadi garda terdepan pencegah hoaks di lingkungan Anda.';
+                        checklistStatus.classList.remove('text-slate-400');
+                        checklistStatus.classList.add('text-emerald-400', 'font-semibold');
+                    } else {
+                        checklistStatus.textContent = 'Tandai ke-4 sikap positif di atas untuk melengkapi komitmen anti-hoaks Anda.';
+                        checklistStatus.classList.add('text-slate-400');
+                        checklistStatus.classList.remove('text-emerald-400', 'font-semibold');
+                    }
+                });
+            });
+
+            // 4. Poster Modal Lightbox
+            const posterTrigger = document.getElementById('posterTrigger');
+            const openPosterBtn = document.getElementById('openPosterBtn');
+            const posterModal = document.getElementById('posterModal');
+            const closePosterModal = document.getElementById('closePosterModal');
+
+            const openModal = () => {
+                posterModal.classList.remove('hidden');
+                posterModal.classList.add('flex');
+            };
+
+            const closeModal = () => {
+                posterModal.classList.add('hidden');
+                posterModal.classList.remove('flex');
+            };
+
+            posterTrigger.addEventListener('click', openModal);
+            openPosterBtn.addEventListener('click', openModal);
+            closePosterModal.addEventListener('click', closeModal);
+            posterModal.addEventListener('click', (e) => {
+                if (e.target === posterModal) closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !posterModal.classList.contains('hidden')) {
+                    closeModal();
+                }
+            });
+
+            // 5. Mini Simulasi: Detektor Logika & Hoax
+            const scenarios = [
+                {
+                    tag: 'Diteruskan berkali-kali',
+                    channel: 'Grup WhatsApp Keluarga',
+                    text: '"URGENT!! Mulai malam ini semua jalan protokol akan ditutup total selama 2 minggu tanpa terkecuali. Info valid dari orang dalam, tolong sebarkan ke minimal 10 grup sekarang juga!"',
+                    explanation: 'Ciri klasik hoaks: menggunakan kalimat memaksa ("URGENT", "sebarkan sekarang"), mengklaim sumber anonim ("orang dalam"), dan tidak menyertakan tanggal maupun rujukan instansi resmi.'
+                },
+                {
+                    tag: 'Judul Sensasional',
+                    channel: 'Tautan Media Sosial',
+                    text: '"GEGER! Minum air dingin setelah makan langsung menyebabkan serangan jantung mendadak dalam 5 menit! Dokter luar negeri pun terkejut melihat hasilnya..."',
+                    explanation: 'Jangan langsung percaya berita medis yang mengejutkan tanpa rujukan jurnal atau lembaga kesehatan resmi. Baca informasi sampai selesai dan pastikan sumbernya kredibel.'
+                },
+                {
+                    tag: 'Berita Lama Daur Ulang',
+                    channel: 'Pesan Berantai Komunitas',
+                    text: '"Waspada badai besar melanda wilayah kita besok pagi! Lihat foto banjir besar ini, segera amankan barang-barang Anda sekarang juga!" (Tanpa keterangan tahun kejadian)',
+                    explanation: 'Hoaks sering memakai foto atau berita lama yang diunggah ulang seolah-olah terjadi hari ini. Selalu periksa tanggal berita agar sesuai dengan keadaan saat ini.'
+                }
+            ];
+
+            let currentScenario = 0;
+            let score = 0;
+            let answered = false;
+
+            const quizStepLabel = document.getElementById('quizStepLabel');
+            const quizScoreLabel = document.getElementById('quizScoreLabel');
+            const quizProgressBar = document.getElementById('quizProgressBar');
+            const scenarioTag = document.getElementById('scenarioTag');
+            const scenarioChannel = document.getElementById('scenarioChannel');
+            const scenarioText = document.getElementById('scenarioText');
+            const quizButtons = document.getElementById('quizButtons');
+            const btnShare = document.getElementById('btnShare');
+            const btnCheck = document.getElementById('btnCheck');
+            const quizFeedback = document.getElementById('quizFeedback');
+            const feedbackIcon = document.getElementById('feedbackIcon');
+            const feedbackTitle = document.getElementById('feedbackTitle');
+            const feedbackDesc = document.getElementById('feedbackDesc');
+            const btnNextScenario = document.getElementById('btnNextScenario');
+            const quizActiveContainer = document.getElementById('quizActiveContainer');
+            const quizResultContainer = document.getElementById('quizResultContainer');
+            const resultHeadline = document.getElementById('resultHeadline');
+            const resultSummary = document.getElementById('resultSummary');
+            const btnRestartQuiz = document.getElementById('btnRestartQuiz');
+
+            const renderScenario = () => {
+                answered = false;
+                const item = scenarios[currentScenario];
+                quizStepLabel.textContent = `SKENARIO ${currentScenario + 1} DARI ${scenarios.length}`;
+                quizProgressBar.style.width = `${((currentScenario + 1) / scenarios.length) * 100}%`;
+                scenarioTag.textContent = item.tag;
+                scenarioChannel.textContent = item.channel;
+                scenarioText.textContent = item.text;
+
+                quizFeedback.classList.add('hidden');
+                quizButtons.classList.remove('opacity-50', 'pointer-events-none');
+                btnNextScenario.querySelector('span').textContent =
+                    currentScenario === scenarios.length - 1 ? 'Lihat Hasil Simulasi' : 'Skenario Berikutnya';
+            };
+
+            const handleAnswer = (choseCheckFact) => {
+                if (answered) return;
+                answered = true;
+
+                const item = scenarios[currentScenario];
+                quizButtons.classList.add('opacity-50', 'pointer-events-none');
+                quizFeedback.classList.remove('hidden', 'bg-emerald-950/80', 'border-emerald-500/50', 'bg-red-950/80', 'border-red-500/50');
+
+                if (choseCheckFact) {
+                    score++;
+                    quizScoreLabel.textContent = `Skor Kritis: ${score}`;
+                    quizFeedback.classList.add('bg-emerald-950/80', 'border-emerald-500/50');
+                    feedbackIcon.className = 'w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 bg-emerald-500 text-slate-950';
+                    feedbackIcon.innerHTML = '<i data-lucide="check-circle-2" class="w-5 h-5"></i>';
+                    feedbackTitle.className = 'font-display font-bold text-base sm:text-lg text-emerald-300';
+                    feedbackTitle.textContent = 'Tepat Sekali! Anda Memilih Cek Fakta Dulu';
+                } else {
+                    quizFeedback.classList.add('bg-red-950/80', 'border-red-500/50');
+                    feedbackIcon.className = 'w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5 bg-red-600 text-white';
+                    feedbackIcon.innerHTML = '<i data-lucide="alert-triangle" class="w-5 h-5"></i>';
+                    feedbackTitle.className = 'font-display font-bold text-base sm:text-lg text-red-300';
+                    feedbackTitle.textContent = 'Hati-hati! Pesan Ini Berindikasi Hoaks';
+                }
+
+                feedbackDesc.textContent = item.explanation;
+                if (window.lucide) lucide.createIcons();
+            };
+
+            btnCheck.addEventListener('click', () => handleAnswer(true));
+            btnShare.addEventListener('click', () => handleAnswer(false));
+
+            btnNextScenario.addEventListener('click', () => {
+                if (currentScenario < scenarios.length - 1) {
+                    currentScenario++;
+                    renderScenario();
+                } else {
+                    quizActiveContainer.classList.add('hidden');
+                    quizResultContainer.classList.remove('hidden');
+                    resultHeadline.textContent = `Skor Ketelitian Anda: ${score} / ${scenarios.length}`;
+                    if (score === scenarios.length) {
+                        resultSummary.textContent = 'Sempurna! Anda berhasil menyaring seluruh pesan provokatif dengan logika kritis dan tidak terjebak menyebarkan berita palsu.';
+                    } else {
+                        resultSummary.textContent = 'Latihan yang baik! Ingat untuk selalu memeriksa sumber, membaca isi hingga tuntas, dan memastikan tanggal berita sebelum menekan tombol bagikan.';
+                    }
+                }
+            });
+
+            btnRestartQuiz.addEventListener('click', () => {
+                currentScenario = 0;
+                score = 0;
+                quizScoreLabel.textContent = 'Skor Kritis: 0';
+                quizResultContainer.classList.add('hidden');
+                quizActiveContainer.classList.remove('hidden');
+                renderScenario();
+            });
+
+            renderScenario();
+
+            // 6. Copy Campaign Message (Menggunakan fallback aman document.execCommand)
+            const btnCopyCampaign = document.getElementById('btnCopyCampaign');
+            const toastNotification = document.getElementById('toastNotification');
+            const toastMessage = document.getElementById('toastMessage');
+            let toastTimer = null;
+
+            const showToast = (msg) => {
+                toastMessage.textContent = msg;
+                toastNotification.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastNotification.classList.add('hidden');
+                }, 3500);
+            };
+
+            btnCopyCampaign.addEventListener('click', () => {
+                const campaignText = 'STOP HOAX! Saring sebelum sharing — jadilah pengguna media sosial yang cerdas, kritis, dan bertanggung jawab. Periksa sumber, baca isi berita sampai selesai, dan pastikan kebenarannya sebelum membagikan!';
+                const tempInput = document.createElement('textarea');
+                tempInput.value = campaignText;
+                tempInput.setAttribute('readonly', '');
+                tempInput.style.position = 'absolute';
+                tempInput.style.left = '-9999px';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Pesan kampanye Stop Hoax berhasil disalin! Siap dibagikan.');
+                } catch (err) {
+                    showToast('Silakan salin slogan: "Saring sebelum sharing!"');
+                }
+                document.body.removeChild(tempInput);
+            });
+        });
+    </script>
+</body>
+</html>
